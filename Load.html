@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Market Load Mystery - Live Team Load</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #000000;
+      color: #ffffff;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Header Section */
+    .header {
+      text-align: center;
+      padding: 25px 15px 18px;
+      border-bottom: 1px solid #1f1f1f;
+    }
+
+    .logo-circle {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      border: 3px solid #00e676;
+      object-fit: cover;
+      margin: 0 auto 12px;
+      display: block;
+      box-shadow: 0 0 20px rgba(0, 230, 118, 0.35);
+    }
+
+    .header h1 {
+      font-size: 22px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #ffffff;
+    }
+
+    .header p {
+      font-size: 13px;
+      color: #aaaaaa;
+      margin-top: 5px;
+    }
+
+    .header-tg-btn {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 8px 18px;
+      background: linear-gradient(45deg, #0088cc, #00b0ff);
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 25px;
+      font-size: 13px;
+      font-weight: bold;
+      box-shadow: 0 3px 12px rgba(0, 136, 204, 0.35);
+    }
+
+    /* Main Load Photos Container (Initially Blurred) */
+    .load-container {
+      max-width: 600px;
+      margin: 20px auto;
+      padding: 0 12px 40px;
+      transition: filter 0.5s ease;
+    }
+
+    .blurred {
+      filter: blur(18px);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* Left & Right Photos Side by Side */
+    .photos-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .photos-row .load-card {
+      flex: 1;
+      margin-bottom: 0;
+      padding: 8px;
+      min-width: 0;
+    }
+
+    .photos-row .load-card h3 {
+      font-size: 12px;
+      margin-bottom: 8px;
+    }
+
+    .vs-text {
+      color: #f5a623;
+      font-weight: 900;
+      font-size: 13px;
+      padding: 5px 6px;
+      background: #1a1a1a;
+      border: 1px solid #f5a623;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .load-card {
+      background-color: #111111;
+      border: 1px solid #262626;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 20px;
+    }
+
+    .load-card h3 {
+      font-size: 15px;
+      color: #00e676;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .load-card img {
+      width: 100%;
+      border-radius: 8px;
+      display: block;
+    }
+
+    /* Popup Overlay */
+    .popup-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.88);
+      backdrop-filter: blur(6px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      padding: 20px;
+    }
+
+    .popup-box {
+      background: #121212;
+      border: 2px solid #00e676;
+      border-radius: 16px;
+      padding: 30px 22px;
+      max-width: 380px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 0 35px rgba(0, 230, 118, 0.3);
+      animation: popIn 0.3s ease-out;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.85); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .popup-logo {
+      width: 85px;
+      height: 85px;
+      border-radius: 50%;
+      border: 2px solid #00e676;
+      object-fit: cover;
+      margin: 0 auto 15px;
+      display: block;
+    }
+
+    .popup-box h2 {
+      font-size: 20px;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .popup-box p {
+      font-size: 14px;
+      color: #cccccc;
+      margin-bottom: 22px;
+      line-height: 1.5;
+    }
+
+    .join-btn {
+      display: inline-block;
+      width: 100%;
+      padding: 14px 20px;
+      background: linear-gradient(45deg, #0088cc, #00b0ff);
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: bold;
+      text-decoration: none;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(0, 136, 204, 0.4);
+      transition: transform 0.2s;
+    }
+
+    .join-btn:active {
+      transform: scale(0.97);
+    }
+
+    .unlock-note {
+      font-size: 11px;
+      color: #888888;
+      margin-top: 12px;
+    }
+        @keyframes redBlink {
+      0%, 100% {
+        color: #ff3b3b;
+        text-shadow: 0 0 10px rgba(255, 59, 59, 0.9), 0 0 20px rgba(255, 59, 59, 0.6);
+        transform: scale(1.03);
+      }
+      50% {
+        color: #7a1414;
+        text-shadow: none;
+        transform: scale(0.98);
+      }
+    }
+
+    @keyframes dotPulse {
+      0%, 100% {
+        opacity: 1;
+        box-shadow: 0 0 8px #ff3b3b, 0 0 14px #ff3b3b;
+        transform: scale(1.15);
+      }
+      50% {
+        opacity: 0.25;
+        box-shadow: none;
+        transform: scale(0.85);
+      }
+    }
+
+    .blink-red {
+      display: inline-block;
+      animation: redBlink 1s infinite ease-in-out;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      background-color: #ff3b3b;
+      border-radius: 50%;
+      display: inline-block;
+      animation: dotPulse 1s infinite ease-in-out;
+    }
+    
+  </style>
+</head>
+<body>
+
+    <!-- 1. POPUP BOX (WITH TELEGRAM CODE UNLOCK) -->
+  <div class="popup-overlay" id="telegramPopup">
+    <div class="popup-box">
+      <img src="https://iili.io/oxn76JV.png" alt="Market Load Mystery Logo" class="popup-logo">
+      <h2>Join Telegram Channel<br><span style="color:#00e676;">Market Load Mystery™</span></h2>
+      <p style="margin-bottom: 14px;">Load Unlock karne ka <b>Secret Code</b> hamare Telegram Channel par Pinned hai.</p>
+      
+      <!-- Step 1: Join Button -->
+      <a href="https://t.me/+JtPOdpTbn3NlN2M1" target="_blank" class="join-btn" style="margin-bottom: 14px;">
+        1. JOIN TELEGRAM FOR CODE
+      </a>
+
+      <!-- Step 2: Code Input -->
+      <input type="text" id="secretCodeInput" placeholder="Enter Channel Code (e.g. 4545)" style="width:100%; padding:12px; border-radius:8px; border:1px solid #00e676; background:#000; color:#fff; text-align:center; font-size:15px; margin-bottom:10px;">
+      
+      <button onclick="verifyCode()" class="join-btn" style="background: linear-gradient(45deg, #00c853, #00e676); color:#000;">
+        2. UNLOCK TEAM LOAD 🔓
+      </button>
+
+      <div id="codeError" style="color:#ff5252; font-size:12px; margin-top:8px; display:none;">
+        ❌ Galat Code! Pehle Telegram Channel join karke sahi code dekhein.
+      </div>
+    </div>
+  </div>
+  
+  <!-- 2. MAIN PAGE HEADER -->
+  <div class="header">
+    <img src="https://iili.io/oxn76JV.png" alt="Logo" class="logo-circle" onerror="this.src='https://cdn-icons-png.flaticon.com/512/2111/2111646.png'">
+    <h1>Market Load Mystery™</h1>
+    <p>Official Exchange Load & Market Volume Analysis</p>
+        <div>
+      <span style="display:inline-flex; align-items:center; gap:7px; background:rgba(255,59,59,0.12); border:1px solid #ff3b3b; color:#ff5252; padding:4px 13px; border-radius:20px; font-size:11px; font-weight:bold; letter-spacing:0.5px; margin-top:8px;">
+        <span class="live-dot"></span>
+        <span class="blink-red">LIVE BETFAIR MARKET LOAD</span>
+      </span>
+    </div>
+
+
+    <!-- LINK JAGAH 2 -->
+    <a href="https://t.me/+JtPOdpTbn3NlN2M1" target="_blank" class="header-tg-btn">
+      📲 For Free Load Join Telegram Channel
+    </a>
+  </div>
+
+  <!-- 3. BLURRED LOAD PHOTOS SECTION -->
+  <div class="load-container blurred" id="loadContent">
+    
+    <!-- LEFT & RIGHT PHOTOS ROW -->
+    <div class="photos-row">
+      <!-- PHOTO 1 (LEFT) -->
+      <div class="load-card">
+        <h3>📊 Chart 1</h3>
+        <img src="load1.jpg" alt="Team Load Photo 1" onclick="zoomChart(this.src)" style="cursor: zoom-in;">
+        <div style="font-size: 10px; color: #888; text-align: center; margin-top: 4px;">🔍 Tap to Zoom</div>
+      </div>
+
+      <div class="vs-text">VS</div>
+
+      <!-- PHOTO 2 (RIGHT) -->
+      <div class="load-card">
+        <h3>📈 Chart 2</h3>
+        <img src="load2.jpg" alt="Team Load Photo 2" onclick="zoomChart(this.src)" style="cursor: zoom-in;">
+        <div style="font-size: 10px; color: #888; text-align: center; margin-top: 4px;">🔍 Tap to Zoom</div>
+
+        
+      </div>
+    </div>
+
+       <!-- MATCH REPORT & ENTRY CALL SECTION (COMPACT & SMALL SIZE) -->
+    <div class="load-card" style="border: 1px solid #f5a623; text-align: center; line-height: 1.45; padding: 9px 10px; max-width: 340px; margin: 0 auto;">
+      <h3 style="font-size: 12.5px; border-bottom: 1px solid #262626; padding-bottom: 5px; margin-bottom: 7px;">
+        ❗️❗️ MARKET LOAD REPORT ❗️❗️
+      </h3>
+      
+      <p style="font-size: 11.5px; color: #cccccc; margin-bottom: 7px;">
+        According To Market Load 📈
+      </p>
+
+      <div style="background: #181818; padding: 8px; border-radius: 7px; margin-bottom: 8px; font-size: 12px;">
+        <p style="color: #00e676; font-weight: bold; margin-bottom: 3px;">
+          Pookie Plus : DC✔️
+        </p>
+        <p style="color: #ff5252; font-weight: bold; margin-bottom: 5px;">
+          Funter Plus On : VIPERS❌
+        </p>
+        <p style="color: #f5a623; font-weight: bold; font-size: 13px;">
+          Go With Bookie ✔️
+        </p>
+      </div>
+
+      <p style="font-size: 11px; color: #ffffff; margin-bottom: 3px;">
+        👉 Take Entry According To Yourself At Low Odd
+      </p>
+      <p style="font-size: 11px; color: #f5a623; font-weight: bold; margin-bottom: 8px;">
+        Mostly Book Set Under 30 Paise 💰
+      </p>
+
+      <div style="text-align: center; padding-top: 6px; border-top: 1px solid #262626;">
+        <a href="https://t.me/MarketLoadMystery" target="_blank" style="color: #00b0ff; font-weight: bold; text-decoration: none; font-size: 12px;">
+          @MarketLoadMystery 😎⚡️
+        </a>
+      </div>
+    </div>
+  </div>
+
+      <script>
+    const CHANNEL_CODE = "6677"; // Yahan apna code set karein jo Telegram par pin hoga
+
+    function verifyCode() {
+      const entered = document.getElementById('secretCodeInput').value.trim();
+      if (entered === CHANNEL_CODE) {
+        document.getElementById('telegramPopup').style.display = 'none';
+        document.getElementById('loadContent').classList.remove('blurred');
+      } else {
+        document.getElementById('codeError').style.display = 'block';
+      }
+    }
+      </script>
+  
+  
+  <!-- FULL SCREEN ZOOM OVERLAY -->
+  <div id="zoomModal" onclick="closeZoom()" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.95); z-index:99999; justify-content:center; align-items:center; flex-direction:column; padding:15px;">
+    <img id="zoomedImg" src="" style="max-width:100%; max-height:85vh; border-radius:10px; border:1.5px solid #00e676; box-shadow:0 0 25px rgba(0,230,118,0.4);">
+    <div style="margin-top:12px; color:#ffffff; background:#222; padding:6px 16px; border-radius:20px; font-size:12px; border:1px solid #444;">
+      ✕ Tap anywhere to close
+    </div>
+  </div>
+
+  <script>
+    function zoomChart(imgSrc) {
+      document.getElementById('zoomedImg').src = imgSrc;
+      document.getElementById('zoomModal').style.display = 'flex';
+    }
+
+    function closeZoom() {
+      document.getElementById('zoomModal').style.display = 'none';
+    }
+  </script>
+  
+</body>
+</html>
