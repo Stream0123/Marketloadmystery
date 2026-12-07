@@ -567,7 +567,7 @@
           NEXT MATCH LOAD COMING SOON
         </h3>
         <p style="font-size: 13px; color: #cccccc; line-height: 1.55; margin-bottom: 14px;">
-          Is match ke dono team charts aur 2nd Inning Bookie Load report <b>Innings Break</b> mein yahan live update honge.
+          Is match ke dono team charts aur 2nd Inning Bookie Load report <b>Toss / Innings Break</b> mein yahan live update honge.
         </p>
         <div style="background: rgba(245, 166, 35, 0.14); border: 1px solid #f5a623; border-radius: 8px; padding: 8px 10px; color: #ffd54f; font-size: 12.5px; font-weight: 800;">
           🔔 Tab tak upar menu se Match 1 ka Live Load dekhein
@@ -590,6 +590,7 @@
     // YAHAN SE DONO MATCH EASY CONTROL KAREIN (SIRF YAHI EDIT KAREIN)
     // =========================================================
     const CHANNEL_CODE = "6677";
+    const ONE_DAY_MS = 24 * 60 * 60 * 1000; // 24 Ghante (1 Day) Auto-Logout
 
     const MATCHES = {
       1: {
@@ -670,17 +671,44 @@
       document.getElementById('loadContent').classList.remove('blurred');
     }
 
-    try {
-      if (localStorage.getItem('mlm_unlocked_code') === CHANNEL_CODE) {
-        unlockPage();
-      }
-    } catch (e) {}
+    function lockPage() {
+      document.getElementById('telegramPopup').style.display = 'flex';
+      document.getElementById('loadContent').classList.add('blurred');
+      document.getElementById('secretCodeInput').value = '';
+      document.getElementById('codeError').style.display = 'none';
+    }
+
+    function checkSession() {
+      try {
+        // Purana bina-expiry wala key safai ke liye hata dein
+        localStorage.removeItem('mlm_unlocked_code');
+
+        const savedData = JSON.parse(localStorage.getItem('mlm_session'));
+        if (savedData && savedData.code === CHANNEL_CODE) {
+          const timePassed = Date.now() - savedData.unlockedAt;
+          if (timePassed < ONE_DAY_MS) {
+            unlockPage();
+            return;
+          } else {
+            localStorage.removeItem('mlm_session');
+          }
+        }
+      } catch (e) {}
+      lockPage();
+    }
+
+    // Page load par check karein + har 1 minute mein auto-expiry check karein
+    checkSession();
+    setInterval(checkSession, 60000);
 
     function verifyCode() {
       const entered = document.getElementById('secretCodeInput').value.trim();
       if (entered === CHANNEL_CODE) {
         try {
-          localStorage.setItem('mlm_unlocked_code', CHANNEL_CODE);
+          localStorage.setItem('mlm_session', JSON.stringify({
+            code: CHANNEL_CODE,
+            unlockedAt: Date.now()
+          }));
         } catch (e) {}
         unlockPage();
       } else {
