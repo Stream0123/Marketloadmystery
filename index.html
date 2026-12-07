@@ -70,4 +70,237 @@
     /* Unlock Overlay Banner on Blurred Charts */
     .unlock-strip {
       margin-top: 10px; background: #111827; border: 1px dashed #00e676;
-      border-radius: 10px; padding: 10
+      border-radius: 10px; padding: 10px; text-align: center;
+    }
+    .unlock-btn {
+      background: #00e676; color: #000; border: none; font-weight: 800;
+      font-size: 13px; padding: 9px 18px; border-radius: 8px; cursor: pointer;
+      margin-top: 6px; width: 100%;
+    }
+
+    /* Accuracy Strip */
+    .accuracy-strip {
+      background: #052e16; border: 1px solid #00e676; border-radius: 9px;
+      padding: 9px 12px; text-align: center; font-size: 12.5px; font-weight: 700;
+      color: #a7f3d0; margin-bottom: 14px;
+    }
+    .accuracy-strip span { color: #00e676; font-weight: 800; }
+
+    /* Compact Market Load Report */
+    .report-card {
+      background: #0d1117; border: 1px solid #374151; border-radius: 12px;
+      padding: 12px; margin-bottom: 14px;
+    }
+    .report-head { text-align: center; border-bottom: 1px solid #1f2937; padding-bottom: 8px; margin-bottom: 10px; }
+    .report-head h3 { font-size: 13.5px; color: #ffca28; font-weight: 800; }
+    .report-head p { font-size: 11px; color: #9ca3af; margin-top: 2px; }
+    .report-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 7px 10px; background: #111827; border-radius: 8px; margin-bottom: 7px;
+      font-size: 12.5px; font-weight: 700;
+    }
+    .blink-red { color: #ff5252; font-weight: 800; animation: blink 1s infinite; }
+    .blink-green { color: #00e676; font-weight: 800; animation: blink 1s infinite; }
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+
+    /* Share & Watermark */
+    .share-btn {
+      width: 100%; background: #1f2937; color: #fff; border: 1px solid #374151;
+      padding: 11px; border-radius: 10px; font-weight: 700; font-size: 13px;
+      cursor: pointer; margin-bottom: 14px;
+    }
+    .watermark { text-align: center; font-size: 11px; color: #6b7280; }
+
+    /* Telegram Unlock Modal */
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.88);
+      display: flex; align-items: center; justify-content: center;
+      padding: 16px; z-index: 999;
+    }
+    .modal-bg.hidden { display: none; }
+    .modal-box {
+      background: #0d1117; border: 2px solid #00e676; border-radius: 14px;
+      max-width: 380px; width: 100%; padding: 20px 16px; text-align: center;
+      box-shadow: 0 0 28px rgba(0, 230, 118, 0.3);
+    }
+    .modal-title { font-size: 17px; font-weight: 800; color: #00e676; margin-bottom: 6px; }
+    .modal-desc { font-size: 12.5px; color: #d1d5db; line-height: 1.45; margin-bottom: 14px; }
+    .tg-join-btn {
+      display: block; width: 100%; background: #0088cc; color: #fff;
+      text-decoration: none; font-weight: 800; font-size: 14px;
+      padding: 11px; border-radius: 9px; margin-bottom: 12px;
+    }
+    .code-input {
+      width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #374151;
+      background: #000; color: #00e676; font-size: 15px; font-weight: 800;
+      text-align: center; letter-spacing: 3px; margin-bottom: 10px;
+    }
+    .verify-btn {
+      width: 100%; background: #00e676; color: #000; border: none;
+      padding: 11px; border-radius: 9px; font-weight: 800; font-size: 14px; cursor: pointer;
+    }
+    .err-msg { color: #ff5252; font-size: 12px; margin-top: 7px; display: none; }
+
+    /* Fullscreen Zoom Modal */
+    .zoom-modal {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.95);
+      display: none; align-items: center; justify-content: center;
+      flex-direction: column; padding: 14px; z-index: 1000;
+    }
+    .zoom-modal.active { display: flex; }
+    .zoom-modal img { max-width: 100%; max-height: 82vh; border-radius: 10px; border: 1px solid #00e676; }
+    .close-zoom {
+      margin-top: 12px; background: #ef4444; color: #fff; border: none;
+      padding: 8px 20px; border-radius: 8px; font-weight: 700; cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <div class="logo-wrap">
+        <img src="logo.png" alt="Market Load Mystery" onerror="this.style.display='none'" />
+      </div>
+      <div class="brand-title">Market Load Mystery</div>
+      <div class="brand-sub">@MarketLoadMystery • Official Exchange Load</div>
+    </div>
+
+    <!-- YouTube Trick Button -->
+    <a class="yt-btn" href="https://t.me/MarketLoadMystery" target="_blank">
+      ▶ For load trick watch YouTube video
+    </a>
+
+    <!-- 2nd Inning Notice -->
+    <div class="notice-box">
+      <div class="notice-title">⚡ 2ND INNING REAL LOAD ⚡</div>
+      <div class="notice-sub">Real exchange market load updates in 2nd innings</div>
+    </div>
+
+    <!-- Side-by-Side Load Charts -->
+    <div class="charts-wrapper locked" id="chartsWrapper">
+      <div class="charts-grid">
+        <div class="team-card">
+          <div class="team-name" id="team1Name">TEAM 1</div>
+          <div class="chart-box" onclick="openZoom('chart1Img')">
+            <img id="chart1Img" src="chart1.jpg" alt="Team 1 Load Chart" />
+          </div>
+          <div class="zoom-hint">🔍 Tap chart to zoom</div>
+        </div>
+
+        <div class="team-card">
+          <div class="team-name" id="team2Name">TEAM 2</div>
+          <div class="chart-box" onclick="openZoom('chart2Img')">
+            <img id="chart2Img" src="chart2.jpg" alt="Team 2 Load Chart" />
+          </div>
+          <div class="zoom-hint">🔍 Tap chart to zoom</div>
+        </div>
+      </div>
+      <div class="vs-badge">VS</div>
+
+      <div class="unlock-strip" id="unlockStrip">
+        <div style="font-size:12px; color:#d1d5db;">🔒 Join Telegram channel to unlock clear load charts</div>
+        <button class="unlock-btn" onclick="openUnlockModal()">🔓 Unlock Load Charts</button>
+      </div>
+    </div>
+
+    <!-- Accuracy Strip -->
+    <div class="accuracy-strip">
+      ✅ Last match: <span>DC vs VIPERS — 100% PASS 🎯</span>
+    </div>
+
+    <!-- Compact Market Load Report -->
+    <div class="report-card">
+      <div class="report-head">
+        <h3>‼️ 2ND INNING MARKET LOAD REPORT ‼️</h3>
+        <p>According to live exchange load 📈</p>
+      </div>
+      <div class="report-row">
+        <span>Heavy Public / Punter Load 👉</span>
+        <span class="blink-red">TEAM 1 ❌</span>
+      </div>
+      <div class="report-row" style="margin-bottom:0;">
+        <span>Bookie / Smart Entry 👉</span>
+        <span class="blink-green">TEAM 2 ✅</span>
+      </div>
+    </div>
+
+    <!-- Share Button -->
+    <button class="share-btn" onclick="sharePage()">📤 Share This Load Report</button>
+
+    <!-- Watermark -->
+    <div class="watermark">Powered by @MarketLoadMystery • All Rights Reserved</div>
+  </div>
+
+  <!-- Telegram Unlock Popup -->
+  <div class="modal-bg" id="unlockModal">
+    <div class="modal-box">
+      <div class="modal-title">🔒 Unlock Market Load Charts</div>
+      <div class="modal-desc">
+        1. Join our official Telegram channel <b>@MarketLoadMystery</b>.<br />
+        2. Copy the secret unlock code pinned in the channel and enter below.
+      </div>
+      <a class="tg-join-btn" href="https://t.me/MarketLoadMystery" target="_blank">
+        ✈️ Join @MarketLoadMystery on Telegram
+      </a>
+      <input type="text" id="secretCodeInput" class="code-input" placeholder="ENTER CODE" maxlength="6" />
+      <button class="verify-btn" onclick="verifyCode()">✅ Unlock Now</button>
+      <div class="err-msg" id="errMsg">❌ Invalid code! Join Telegram channel to get the code.</div>
+    </div>
+  </div>
+
+  <!-- Fullscreen Zoom Modal -->
+  <div class="zoom-modal" id="zoomModal" onclick="closeZoom()">
+    <img id="zoomedImg" src="" alt="Zoomed Chart" />
+    <button class="close-zoom" onclick="closeZoom()">✕ Close</button>
+  </div>
+
+  <script>
+    const UNLOCK_CODE = "6677";
+
+    function openUnlockModal() {
+      document.getElementById("unlockModal").classList.remove("hidden");
+    }
+
+    function verifyCode() {
+      const val = document.getElementById("secretCodeInput").value.trim();
+      if (val === UNLOCK_CODE) {
+        document.getElementById("chartsWrapper").classList.remove("locked");
+        document.getElementById("unlockStrip").style.display = "none";
+        document.getElementById("unlockModal").classList.add("hidden");
+        document.getElementById("errMsg").style.display = "none";
+      } else {
+        document.getElementById("errMsg").style.display = "block";
+      }
+    }
+
+    function openZoom(imgId) {
+      if (document.getElementById("chartsWrapper").classList.contains("locked")) {
+        openUnlockModal();
+        return;
+      }
+      const src = document.getElementById(imgId).src;
+      document.getElementById("zoomedImg").src = src;
+      document.getElementById("zoomModal").classList.add("active");
+    }
+
+    function closeZoom() {
+      document.getElementById("zoomModal").classList.remove("active");
+    }
+
+    function sharePage() {
+      const shareData = {
+        title: "Market Load Mystery",
+        text: "Check today's 2nd Inning Real Market Load Report 🔥",
+        url: window.location.href
+      };
+      if (navigator.share) {
+        navigator.share(shareData).catch(() => {});
+      } else {
+        navigator.clipboard.writeText(window.location.href);
+        alert("Link copied! Share it on Telegram or WhatsApp.");
+      }
+    }
+  </script>
+</body>
+</html>
