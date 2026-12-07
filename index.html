@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
   <title>Market Load Mystery - Live Team Load</title>
   <style>
     * {
@@ -452,7 +455,7 @@
         <span style="color:#ffffff; font-size:14.5px; font-weight:800;">INNINGS BREAK MEIN UPDATE HOGA</span>
       </div>
 
-      <button type="button" onclick="window.location.href=window.location.pathname + '?t=' + Date.now();" style="margin-top:12px; padding:11px 22px; background:#181818; color:#00e676; border:2px solid #00e676; border-radius:50px; font-size:15px; font-weight:900; letter-spacing:0.3px; cursor:pointer; box-shadow:0 0 14px rgba(0,230,118,0.35);">
+      <button type="button" onclick="refreshFreshLoad()" style="margin-top:12px; padding:11px 22px; background:#181818; color:#00e676; border:2px solid #00e676; border-radius:50px; font-size:15px; font-weight:900; letter-spacing:0.3px; cursor:pointer; box-shadow:0 0 14px rgba(0,230,118,0.35);">
         🔄 Refresh for 2nd Inning Load
       </button>
     </div>
@@ -499,7 +502,7 @@
       <div class="photos-row">
         <div class="load-card">
           <h3>📊 Chart 1</h3>
-          <img id="chartImg1" src="load1.jpg" alt="Team Load Photo 1" onclick="zoomChart(this.src)" style="cursor: zoom-in;">
+          <img id="chartImg1" src="" alt="Team Load Photo 1" onclick="zoomChart(this.src)" style="cursor: zoom-in;">
           <div style="font-size: 10px; color: #888; text-align: center; margin-top: 4px;">🔍 Tap to Zoom</div>
         </div>
 
@@ -507,7 +510,7 @@
 
         <div class="load-card">
           <h3>📈 Chart 2</h3>
-          <img id="chartImg2" src="load2.jpg" alt="Team Load Photo 2" onclick="zoomChart(this.src)" style="cursor: zoom-in;">
+          <img id="chartImg2" src="" alt="Team Load Photo 2" onclick="zoomChart(this.src)" style="cursor: zoom-in;">
           <div style="font-size: 10px; color: #888; text-align: center; margin-top: 4px;">🔍 Tap to Zoom</div>
         </div>
       </div>
@@ -567,10 +570,10 @@
           NEXT MATCH LOAD COMING SOON
         </h3>
         <p style="font-size: 13px; color: #cccccc; line-height: 1.55; margin-bottom: 14px;">
-          Is Match Ka Load 2nd Inning Me Ayega <b>Toss / Innings Break</b> Mein Yahan live Update honge.
+          Is match ke dono team charts aur 2nd Inning Bookie Load report <b>Toss / Innings Break</b> mein yahan live update honge.
         </p>
         <div style="background: rgba(245, 166, 35, 0.14); border: 1px solid #f5a623; border-radius: 8px; padding: 8px 10px; color: #ffd54f; font-size: 12.5px; font-weight: 800;">
-          🔔 Tab Tak Upar Menu Se Match 1 ka Live Load Dekhein
+          🔔 Tab tak upar menu se Match 1 ka Live Load dekhein
         </div>
       </div>
     </div>
@@ -618,6 +621,14 @@
     };
     // =========================================================
 
+    let activeMatchNum = 1;
+
+    // Cache-Buster helper: Har baar fresh image URL banayega
+    function freshImageUrl(fileName) {
+      const cleanName = fileName.split('?')[0];
+      return cleanName + "?v=" + Date.now() + "_" + Math.floor(Math.random() * 10000);
+    }
+
     // Menu labels auto set
     document.getElementById('menuLabel1').textContent = "🏏 " + MATCHES[1].team1 + " VS " + MATCHES[1].team2;
     document.getElementById('menuLabel2').textContent = MATCHES[2].status === "live"
@@ -631,6 +642,7 @@
     }
 
     function loadMatch(num) {
+      activeMatchNum = num;
       const m = MATCHES[num];
       document.getElementById('matchDropdownList').classList.remove('show');
       document.getElementById('dropdownArrow').classList.remove('open');
@@ -644,8 +656,9 @@
         document.getElementById('bannerTag').textContent = "🔥 TODAY'S LIVE MATCH LOAD 🔥";
         document.getElementById('bannerTeams').innerHTML = "🏏 " + m.team1 + ' <span style="color:#f5a623;">VS</span> ' + m.team2;
 
-        document.getElementById('chartImg1').src = m.img1;
-        document.getElementById('chartImg2').src = m.img2;
+        // Fresh uncached images load karein
+        document.getElementById('chartImg1').src = freshImageUrl(m.img1);
+        document.getElementById('chartImg2').src = freshImageUrl(m.img2);
         document.getElementById('bookieTeamText').textContent = m.bookieTeam;
         document.getElementById('punterTeamText').textContent = m.punterTeam;
         document.getElementById('finalCallText').textContent = m.finalCall;
@@ -661,6 +674,16 @@
         document.getElementById('liveMatchBox').style.display = 'none';
         document.getElementById('upcomingMatchBox').style.display = 'block';
       }
+    }
+
+    // Refresh button dabane par turant fresh images + page reload
+    function refreshFreshLoad() {
+      const m = MATCHES[activeMatchNum];
+      if (m && m.status === "live") {
+        document.getElementById('chartImg1').src = freshImageUrl(m.img1);
+        document.getElementById('chartImg2').src = freshImageUrl(m.img2);
+      }
+      window.location.href = window.location.pathname + '?fresh=' + Date.now();
     }
 
     // Default load Match 1
@@ -680,9 +703,7 @@
 
     function checkSession() {
       try {
-        // Purana bina-expiry wala key safai ke liye hata dein
         localStorage.removeItem('mlm_unlocked_code');
-
         const savedData = JSON.parse(localStorage.getItem('mlm_session'));
         if (savedData && savedData.code === CHANNEL_CODE) {
           const timePassed = Date.now() - savedData.unlockedAt;
@@ -697,7 +718,6 @@
       lockPage();
     }
 
-    // Page load par check karein + har 1 minute mein auto-expiry check karein
     checkSession();
     setInterval(checkSession, 60000);
 
@@ -710,6 +730,8 @@
             unlockedAt: Date.now()
           }));
         } catch (e) {}
+        // Unlock hote hi ekdum fresh image fetch karein
+        loadMatch(activeMatchNum);
         unlockPage();
       } else {
         document.getElementById('codeError').style.display = 'block';
@@ -721,7 +743,7 @@
     });
 
     function zoomChart(imgSrc) {
-      document.getElementById('zoomedImg').src = imgSrc;
+      document.getElementById('zoomedImg').src = freshImageUrl(imgSrc);
       document.getElementById('zoomModal').style.display = 'flex';
     }
 
