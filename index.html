@@ -75,50 +75,52 @@
       user-select: none;
     }
 
-    /* DROPDOWN MENU */
+    /* DROPDOWN MENU (COMPACT CENTERED BLUE PILL) */
     .dropdown-wrapper {
       position: relative;
-      width: 100%;
-      margin-bottom: 14px;
+      width: fit-content;
+      max-width: 92%;
+      margin: 0 auto 14px;
       z-index: 50;
     }
 
     .dropdown-trigger {
       width: 100%;
-      padding: 13px 14px;
-      background: linear-gradient(90deg, #141414, #1e1e1e);
-      border: 2px solid #00e676;
-      border-radius: 12px;
+      padding: 7px 15px;
+      background: linear-gradient(90deg, #0b192c, #102a43);
+      border: 1.5px solid #00b0ff;
+      border-radius: 30px;
       color: #ffffff;
       cursor: pointer;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      box-shadow: 0 0 16px rgba(0, 230, 118, 0.28);
-      text-align: left;
+      justify-content: center;
+      gap: 9px;
+      box-shadow: 0 0 12px rgba(0, 176, 255, 0.35);
+      text-align: center;
     }
 
     .dropdown-trigger-label {
-      font-size: 10.5px;
-      color: #00e676;
-      font-weight: 900;
-      letter-spacing: 0.8px;
+      font-size: 9.5px;
+      color: #40c4ff;
+      font-weight: 800;
+      letter-spacing: 0.4px;
       text-transform: uppercase;
       display: block;
-      margin-bottom: 2px;
+      line-height: 1.15;
     }
 
     .dropdown-trigger-match {
-      font-size: 14px;
+      font-size: 12px;
       color: #ffffff;
       font-weight: 900;
       text-transform: uppercase;
+      white-space: nowrap;
     }
 
     .dropdown-arrow {
-      font-size: 16px;
-      color: #00e676;
+      font-size: 12px;
+      color: #40c4ff;
       font-weight: 900;
       transition: transform 0.25s ease;
       flex-shrink: 0;
@@ -131,11 +133,12 @@
     .dropdown-list {
       display: none;
       margin-top: 6px;
-      background: #121212;
-      border: 1.5px solid #00e676;
+      background: #0d1520;
+      border: 1.5px solid #00b0ff;
       border-radius: 12px;
       overflow: hidden;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.9);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.92);
+      min-width: 265px;
     }
 
     .dropdown-list.show {
@@ -144,18 +147,19 @@
 
     .dropdown-item {
       width: 100%;
-      padding: 13px 14px;
+      padding: 10px 12px;
       background: transparent;
       border: none;
-      border-bottom: 1px solid #242424;
+      border-bottom: 1px solid #1e2d3d;
       color: #ffffff;
-      font-size: 13.5px;
+      font-size: 12px;
       font-weight: 800;
       text-align: left;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       text-transform: uppercase;
     }
 
@@ -164,13 +168,13 @@
     }
 
     .dropdown-item:hover, .dropdown-item.selected {
-      background: rgba(0, 230, 118, 0.16);
-      color: #00e676;
+      background: rgba(0, 176, 255, 0.18);
+      color: #40c4ff;
     }
 
     .badge-live {
-      font-size: 10px;
-      padding: 3px 8px;
+      font-size: 9.5px;
+      padding: 2px 7px;
       border-radius: 20px;
       background: rgba(0, 230, 118, 0.2);
       color: #00e676;
@@ -178,8 +182,8 @@
     }
 
     .badge-next {
-      font-size: 10px;
-      padding: 3px 8px;
+      font-size: 9.5px;
+      padding: 2px 7px;
       border-radius: 20px;
       background: rgba(245, 166, 35, 0.18);
       color: #ffd54f;
@@ -457,11 +461,11 @@
   <!-- 3. BLURRED LOAD PHOTOS SECTION -->
   <div class="load-container blurred" id="loadContent">
 
-    <!-- CURRENT LOAD SELECTION DROPDOWN MENU -->
+    <!-- COMPACT CENTERED BLUE DROPDOWN MENU -->
     <div class="dropdown-wrapper">
       <button type="button" class="dropdown-trigger" onclick="toggleMatchMenu()">
         <div>
-          <span class="dropdown-trigger-label">📂 CURRENT LOAD SELECTION (TAP TO CHANGE)</span>
+          <span class="dropdown-trigger-label">📂 SELECT MATCH (TAP TO SWITCH)</span>
           <span class="dropdown-trigger-match" id="selectedMatchText">🏏 GULF GIANTS VS MI EMIRATES</span>
         </div>
         <span class="dropdown-arrow" id="dropdownArrow">▼</span>
@@ -708,6 +712,22 @@
         window.open("https://wa.me/?text=" + encodeURIComponent(shareText), "_blank");
       }
     }
+
+    // Basic Anti-Inspect & Right Click Protection
+    document.addEventListener('contextmenu', function(e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener('keydown', function(e) {
+      if (
+        e.key === 'F12' ||
+        (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'J' || e.key === 'C')) ||
+        (e.ctrlKey && (e.key === 'u' || e.key === 'U' || e.key === 's' || e.key === 'S'))
+      ) {
+        e.preventDefault();
+        return false;
+      }
+    });
   </script>
 
 </body>
