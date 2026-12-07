@@ -69,7 +69,7 @@
       max-width: 600px;
       margin: 16px auto;
       padding: 0 12px 40px;
-      transition: filter 0.5s ease;
+      transition: filter 0.4s ease;
     }
 
     .blurred {
@@ -193,75 +193,30 @@
       border: 1px solid #f5a623;
     }
 
-    /* WATCH LIVE MATCH 3-OPTION SECTION */
-    .watch-live-wrapper {
-      width: 100%;
-      margin: 0 auto 14px;
-    }
-
-    .watch-live-trigger {
+    /* WATCH LIVE MATCH BOX */
+    .watch-live-box {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 9px;
       width: 100%;
+      margin: 0 auto 14px;
       padding: 12px 14px;
       background: linear-gradient(90deg, rgba(255, 23, 68, 0.24), rgba(213, 0, 0, 0.36), rgba(255, 23, 68, 0.24));
       border: 1.5px solid #ff1744;
       border-radius: 10px;
       color: #ffffff;
-      font-size: 13.5px;
-      font-weight: 900;
-      letter-spacing: 0.4px;
-      text-transform: uppercase;
-      cursor: pointer;
-      box-shadow: 0 0 16px rgba(255, 23, 68, 0.38);
-    }
-
-    .watch-live-menu {
-      display: none;
-      margin-top: 6px;
-      background: #14080a;
-      border: 1.5px solid #ff1744;
-      border-radius: 10px;
-      overflow: hidden;
-      box-shadow: 0 8px 22px rgba(255, 23, 68, 0.25);
-    }
-
-    .watch-live-menu.show {
-      display: block;
-    }
-
-    .live-option-link {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 11px 14px;
-      color: #ffffff;
       text-decoration: none;
-      font-size: 13px;
-      font-weight: 800;
-      border-bottom: 1px solid #2e1216;
-      text-transform: uppercase;
-      transition: background 0.15s ease;
-    }
-
-    .live-option-link:last-child {
-      border-bottom: none;
-    }
-
-    .live-option-link:active, .live-option-link:hover {
-      background: rgba(255, 23, 68, 0.25);
-    }
-
-    .play-pill {
-      font-size: 10px;
-      padding: 3px 9px;
-      border-radius: 20px;
-      background: #ff1744;
-      color: #ffffff;
+      font-size: 14px;
       font-weight: 900;
-      flex-shrink: 0;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      box-shadow: 0 0 16px rgba(255, 23, 68, 0.38);
+      transition: transform 0.15s ease;
+    }
+
+    .watch-live-box:active {
+      transform: scale(0.98);
     }
 
     .photos-row {
@@ -305,247 +260,4 @@
 
     .load-card h3 {
       font-size: 15px;
-      color: #00e676;
-      margin-bottom: 10px;
-      text-align: center;
-    }
-
-    .load-card img {
-      width: 100%;
-      border-radius: 8px;
-      display: block;
-    }
-
-    .popup-overlay {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(0, 0, 0, 0.88);
-      backdrop-filter: blur(6px);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      z-index: 9999;
-      padding: 20px;
-    }
-
-    .popup-box {
-      background: #121212;
-      border: 2px solid #00e676;
-      border-radius: 16px;
-      padding: 30px 22px;
-      max-width: 380px;
-      width: 100%;
-      text-align: center;
-      box-shadow: 0 0 35px rgba(0, 230, 118, 0.3);
-      animation: popIn 0.3s ease-out;
-    }
-
-    @keyframes popIn {
-      from { transform: scale(0.85); opacity: 0; }
-      to { transform: scale(1); opacity: 1; }
-    }
-
-    .popup-logo {
-      width: 85px;
-      height: 85px;
-      border-radius: 50%;
-      border: 2px solid #00e676;
-      object-fit: cover;
-      margin: 0 auto 15px;
-      display: block;
-    }
-
-    .popup-box h2 {
-      font-size: 20px;
-      color: #ffffff;
-      margin-bottom: 8px;
-    }
-
-    .popup-box p {
-      font-size: 14px;
-      color: #cccccc;
-      margin-bottom: 22px;
-      line-height: 1.5;
-    }
-
-    .join-btn {
-      display: inline-block;
-      width: 100%;
-      padding: 14px 20px;
-      background: linear-gradient(45deg, #0088cc, #00b0ff);
-      color: #ffffff;
-      font-size: 16px;
-      font-weight: bold;
-      text-decoration: none;
-      border-radius: 10px;
-      border: none;
-      cursor: pointer;
-      box-shadow: 0 4px 15px rgba(0, 136, 204, 0.4);
-      transition: transform 0.2s;
-    }
-
-    .join-btn:active {
-      transform: scale(0.97);
-    }
-
-    @keyframes redBlink {
-      0%, 100% {
-        color: #ff3b3b;
-        text-shadow: 0 0 10px rgba(255, 59, 59, 0.9), 0 0 20px rgba(255, 59, 59, 0.6);
-        transform: scale(1.03);
-      }
-      50% {
-        color: #7a1414;
-        text-shadow: none;
-        transform: scale(0.98);
-      }
-    }
-
-    @keyframes dotPulse {
-      0%, 100% {
-        opacity: 1;
-        box-shadow: 0 0 8px #ff3b3b, 0 0 14px #ff3b3b;
-        transform: scale(1.15);
-      }
-      50% {
-        opacity: 0.25;
-        box-shadow: none;
-        transform: scale(0.85);
-      }
-    }
-
-    @keyframes ytPulse {
-      0%, 100% {
-        transform: scale(1);
-        box-shadow: 0 0 8px rgba(255, 0, 0, 0.45);
-      }
-      50% {
-        transform: scale(1.03);
-        box-shadow: 0 0 22px rgba(255, 0, 0, 0.95);
-      }
-    }
-
-    @keyframes blueCloseWiggle {
-      0%, 100% {
-        transform: scale(1) rotate(0deg);
-        box-shadow: 0 0 14px rgba(0, 176, 255, 0.65);
-      }
-      25% {
-        transform: scale(1.06) rotate(-1.5deg);
-        box-shadow: 0 0 26px rgba(0, 176, 255, 1);
-      }
-      50% {
-        transform: scale(1.08) rotate(1.5deg);
-        box-shadow: 0 0 28px rgba(0, 176, 255, 1);
-      }
-      75% {
-        transform: scale(1.06) rotate(-1deg);
-        box-shadow: 0 0 22px rgba(0, 176, 255, 0.9);
-      }
-    }
-
-    .blink-red {
-      display: inline-block;
-      animation: redBlink 1s infinite ease-in-out;
-    }
-
-    .live-dot {
-      width: 8px;
-      height: 8px;
-      background-color: #ff3b3b;
-      border-radius: 50%;
-      display: inline-block;
-      animation: dotPulse 1s infinite ease-in-out;
-    }
-
-    .yt-blink-btn {
-      animation: ytPulse 1.4s infinite ease-in-out;
-    }
-
-    .blue-close-btn {
-      animation: blueCloseWiggle 1.2s infinite ease-in-out;
-    }
-  </style>
-</head>
-<body>
-
-  <!-- 1. POPUP BOX (WITH TELEGRAM CODE UNLOCK) -->
-  <div class="popup-overlay" id="telegramPopup">
-    <div class="popup-box">
-      <img src="https://iili.io/oxn76JV.png" alt="Market Load Mystery Logo" class="popup-logo">
-      <h2>Join Telegram Channel<br><span style="color:#00e676;">Market Load Mystery™</span></h2>
-      <p style="margin-bottom: 14px;">Load Unlock karne ka <b>Secret Code</b> hamare Telegram Channel par Pinned hai.</p>
-
-      <a href="https://t.me/+JtPOdpTbn3NlN2M1" target="_blank" class="join-btn" style="margin-bottom: 14px;">
-        1. JOIN TELEGRAM FOR CODE
-      </a>
-
-      <input type="text" id="secretCodeInput" placeholder="Enter Channel Code (e.g. 4545)" style="width:100%; padding:12px; border-radius:8px; border:1px solid #00e676; background:#000; color:#fff; text-align:center; font-size:15px; margin-bottom:10px;">
-
-      <button type="button" onclick="verifyCode()" class="join-btn" style="background: linear-gradient(45deg, #00c853, #00e676); color:#000;">
-        2. UNLOCK TEAM LOAD 🔓
-      </button>
-
-      <div id="codeError" style="color:#ff5252; font-size:12px; margin-top:8px; display:none;">
-        ❌ Galat Code! Pehle Telegram Channel join karke sahi code dekhein.
-      </div>
-    </div>
-  </div>
-
-  <!-- 2. MAIN PAGE HEADER -->
-  <div class="header">
-    <img src="https://iili.io/oxn76JV.png" alt="Logo" class="logo-circle" onerror="this.src='https://cdn-icons-png.flaticon.com/512/2111/2111646.png'">
-    <h1>Market Load Mystery™</h1>
-    <p>Official Exchange Load & Market Volume Analysis</p>
-    <div>
-      <span style="display:inline-flex; align-items:center; gap:7px; background:rgba(255,59,59,0.12); border:1px solid #ff3b3b; color:#ff5252; padding:4px 13px; border-radius:20px; font-size:11px; font-weight:bold; letter-spacing:0.5px; margin-top:8px;">
-        <span class="live-dot"></span>
-        <span class="blink-red">LIVE BETFAIR MARKET LOAD</span>
-      </span>
-    </div>
-
-    <a href="https://t.me/+JtPOdpTbn3NlN2M1" target="_blank" class="header-tg-btn">
-      📲 For Free Load Join Telegram Channel
-    </a>
-
-    <a href="https://youtube.com/@marketloadmystery?si=Xrr7Yv44AWtwPg-f" target="_blank" class="yt-blink-btn" style="display:flex; align-items:center; justify-content:center; gap:8px; width:fit-content; max-width:92%; margin:10px auto 18px; padding:10px 20px; background:linear-gradient(90deg, #ff0000, #cc0000); color:#ffffff; font-family:inherit; font-weight:700; font-size:13.5px; white-space:nowrap; text-decoration:none; border-radius:50px;">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;">
-        <rect width="24" height="17" y="3.5" rx="4" fill="#FFFFFF"/>
-        <path d="M10 8.5L15.5 12L10 15.5V8.5Z" fill="#FF0000"/>
-      </svg>
-      <span>For Load Trick Watch YouTube Video</span>
-    </a>
-
-    <!-- 2ND INNING SPECIAL BADGE & REFRESH BUTTON -->
-    <div style="width:94%; max-width:440px; margin:12px auto 10px; text-align:center;">
-      <div style="padding:12px 10px; background:rgba(245,166,35,0.18); border:2px dashed #f5a623; border-radius:10px; color:#ffd54f; font-size:15.5px; font-weight:900; letter-spacing:0.3px; line-height:1.45; text-shadow:0 1px 2px rgba(0,0,0,0.8);">
-        ⚡ 2ND INNING REAL LOAD ⚡<br>
-        <span style="color:#ffffff; font-size:14.5px; font-weight:800;">INNINGS BREAK MEIN UPDATE HOGA</span>
-      </div>
-
-      <button type="button" onclick="refreshFreshLoad()" style="margin-top:12px; padding:11px 22px; background:#181818; color:#00e676; border:2px solid #00e676; border-radius:50px; font-size:15px; font-weight:900; letter-spacing:0.3px; cursor:pointer; box-shadow:0 0 14px rgba(0,230,118,0.35);">
-        🔄 Refresh for 2nd Inning Load
-      </button>
-    </div>
-  </div>
-
-  <!-- 3. BLURRED LOAD PHOTOS SECTION -->
-  <div class="load-container blurred" id="loadContent">
-
-    <!-- COMPACT CENTERED BLUE DROPDOWN MENU -->
-    <div class="dropdown-wrapper">
-      <button type="button" class="dropdown-trigger" onclick="toggleMatchMenu()">
-        <div>
-          <span class="dropdown-trigger-label">📂 SELECT MATCH (TAP TO SWITCH)</span>
-          <span class="dropdown-trigger-match" id="selectedMatchText">🏏 GULF GIANTS VS MI EMIRATES</span>
-        </div>
-        <span class="dropdown-arrow" id="dropdownArrow">▼</span>
-      </button>
-
-      <div class="dropdown-list" id="matchDropdownList">
-        <button type="button" class="dropdown-item selected" id="opt1" onclick="loadMatch(1)">
-          <span id="menuLabel1">🏏 GULF GIANTS VS MI EM
-            
+      color: #0
