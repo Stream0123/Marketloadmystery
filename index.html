@@ -141,7 +141,7 @@
       border-radius: 12px;
       overflow: hidden;
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.92);
-      min-width: 265px;
+      min-width: 275px;
     }
 
     .dropdown-list.show {
@@ -490,7 +490,7 @@
   <!-- 3. BLURRED LOAD PHOTOS SECTION -->
   <div class="load-container blurred" id="loadContent">
 
-    <!-- COMPACT CENTERED BLUE DROPDOWN MENU -->
+    <!-- COMPACT CENTERED BLUE DROPDOWN MENU (3 MATCHES) -->
     <div class="dropdown-wrapper">
       <button type="button" class="dropdown-trigger" onclick="toggleMatchMenu()">
         <div>
@@ -507,8 +507,13 @@
         </button>
 
         <button type="button" class="dropdown-item" id="opt2" onclick="loadMatch(2)">
-          <span id="menuLabel2">🏏 NEXT MATCH LOAD</span>
+          <span id="menuLabel2">🏏 MATCH 2 LOAD</span>
           <span class="badge-next" id="menuBadge2">NEXT</span>
+        </button>
+
+        <button type="button" class="dropdown-item" id="opt3" onclick="loadMatch(3)">
+          <span id="menuLabel3">🏏 MATCH 3 LOAD</span>
+          <span class="badge-next" id="menuBadge3">NEXT</span>
         </button>
       </div>
     </div>
@@ -524,7 +529,7 @@
     </div>
 
     <!-- WATCH LIVE MATCH LINK BOX -->
-    <a id="watchLiveBox" href="https://Marketloadmystery.pages.dev/ILT" target="_blank" class="watch-live-box">
+    <a id="watchLiveBox" href="https://finallylivestream.pages.dev/ILT" target="_blank" class="watch-live-box">
       <span class="live-dot"></span>
       <span>📺 WATCH LIVE MATCH STREAM</span>
       <span style="font-size:12px; color:#ff8a80;">➔</span>
@@ -606,7 +611,7 @@
           Is match ke dono team charts aur 2nd Inning Bookie Load report <b>Toss / Innings Break</b> mein yahan live update honge.
         </p>
         <div style="background: rgba(245, 166, 35, 0.14); border: 1px solid #f5a623; border-radius: 8px; padding: 8px 10px; color: #ffd54f; font-size: 12.5px; font-weight: 800;">
-          🔔 Tab tak upar menu se Match 1 ka Live Load dekhein
+          🔔 Tab tak upar menu se Live Match dekhein
         </div>
       </div>
     </div>
@@ -623,14 +628,14 @@
 
   <script>
     // =========================================================
-    // YAHAN SE DONO MATCH EASY CONTROL KAREIN (SIRF YAHI EDIT KAREIN)
+    // YAHAN SE TEENO (3) MATCHES EASY CONTROL KAREIN (SIRF YAHI EDIT KAREIN)
     // =========================================================
     const CHANNEL_CODE = "6677";
     const ONE_DAY_MS = 24 * 60 * 60 * 1000;
 
     const MATCHES = {
       1: {
-        status: "live",
+        status: "live", // "live" ya "upcoming"
         team1: "GULF GIANTS",
         team2: "MI EMIRATES",
         liveStreamLink: "https://Marketloadmystery.pages.dev/ILT",
@@ -642,16 +647,28 @@
         lastMatch: "DC vs VIPERS — 100% PASS"
       },
       2: {
-        status: "upcoming",
+        status: "upcoming", // 2nd match live karna ho to ise "live" karein aur link + team dalein
         team1: "TEAM A",
         team2: "TEAM B",
-        liveStreamLink: "",
+        liveStreamLink: "", // Example: ""
         img1: "load3.jpg",
         img2: "load4.jpg",
         bookieTeam: "TEAM A",
         punterTeam: "TEAM B",
         finalCall: "🏆 FINAL CALL : GO WITH BOOKIE (TEAM A)",
         lastMatch: "GULF GIANTS vs MI EMIRATES — PASS"
+      },
+      3: {
+        status: "upcoming", // 3rd match live karna ho to ise "live" karein aur link + team dalein
+        team1: "TEAM C",
+        team2: "TEAM D",
+        liveStreamLink: "", // Example: "https://finallylivestream.pages.dev/BBL/"
+        img1: "load5.jpg",
+        img2: "load6.jpg",
+        bookieTeam: "TEAM C",
+        punterTeam: "TEAM D",
+        finalCall: "🏆 FINAL CALL : GO WITH BOOKIE (TEAM C)",
+        lastMatch: "TEAM A vs TEAM B — PASS"
       }
     };
     // =========================================================
@@ -723,6 +740,25 @@
       if (arrow) arrow.classList.toggle('open');
     }
 
+    function setupDropdownMenus() {
+      [1, 2, 3].forEach(function(num) {
+        const m = MATCHES[num];
+        const labelEl = document.getElementById('menuLabel' + num);
+        const badgeEl = document.getElementById('menuBadge' + num);
+        if (!m || !labelEl || !badgeEl) return;
+
+        if (m.status === "live") {
+          labelEl.textContent = "🏏 " + m.team1 + " VS " + m.team2;
+          badgeEl.textContent = "LIVE";
+          badgeEl.className = "badge-live";
+        } else {
+          labelEl.textContent = "🏏 MATCH " + num + " LOAD (UPCOMING)";
+          badgeEl.textContent = "NEXT";
+          badgeEl.className = "badge-next";
+        }
+      });
+    }
+
     function loadMatch(num) {
       activeMatchNum = num;
       const m = MATCHES[num];
@@ -733,10 +769,10 @@
       if (list) list.classList.remove('show');
       if (arrow) arrow.classList.remove('open');
 
-      const opt1 = document.getElementById('opt1');
-      const opt2 = document.getElementById('opt2');
-      if (opt1) opt1.classList.toggle('selected', num === 1);
-      if (opt2) opt2.classList.toggle('selected', num === 2);
+      [1, 2, 3].forEach(function(i) {
+        const opt = document.getElementById('opt' + i);
+        if (opt) opt.classList.toggle('selected', i === num);
+      });
 
       const watchBox = document.getElementById('watchLiveBox');
       if (watchBox) {
@@ -751,7 +787,7 @@
       if (m.status === "live") {
         const title = "🏏 " + m.team1 + " VS " + m.team2;
         document.getElementById('selectedMatchText').textContent = title;
-        document.getElementById('bannerTag').textContent = "🔥 TODAY'S LIVE MATCH LOAD 🔥";
+        document.getElementById('bannerTag').textContent = "🔥 LIVE MATCH " + num + " LOAD 🔥";
         document.getElementById('bannerTeams').innerHTML = "🏏 " + m.team1 + ' <span style="color:#f5a623;">VS</span> ' + m.team2;
 
         document.getElementById('chartImg1').src = freshImageUrl(m.img1);
@@ -764,9 +800,9 @@
         document.getElementById('liveMatchBox').style.display = 'block';
         document.getElementById('upcomingMatchBox').style.display = 'none';
       } else {
-        document.getElementById('selectedMatchText').textContent = "🏏 NEXT MATCH LOAD (UPCOMING)";
-        document.getElementById('bannerTag').textContent = "⏳ UPCOMING MATCH LOAD ⏳";
-        document.getElementById('bannerTeams').innerHTML = '🏏 NEXT MATCH <span style="color:#29b6f6;">LOAD</span> SOON';
+        document.getElementById('selectedMatchText').textContent = "🏏 MATCH " + num + " LOAD (UPCOMING)";
+        document.getElementById('bannerTag').textContent = "⏳ UPCOMING MATCH " + num + " LOAD ⏳";
+        document.getElementById('bannerTeams').innerHTML = '🏏 MATCH ' + num + ' <span style="color:#29b6f6;">LOAD</span> SOON';
 
         document.getElementById('liveMatchBox').style.display = 'none';
         document.getElementById('upcomingMatchBox').style.display = 'block';
@@ -799,11 +835,7 @@
     }
 
     // Initialize
-    document.getElementById('menuLabel1').textContent = "🏏 " + MATCHES[1].team1 + " VS " + MATCHES[1].team2;
-    document.getElementById('menuLabel2').textContent = MATCHES[2].status === "live"
-      ? ("🏏 " + MATCHES[2].team1 + " VS " + MATCHES[2].team2)
-      : "🏏 NEXT MATCH LOAD (UPCOMING)";
-    document.getElementById('menuBadge2').textContent = MATCHES[2].status === "live" ? "LIVE" : "NEXT";
+    setupDropdownMenus();
 
     document.getElementById('secretCodeInput').addEventListener('keydown', function(e) {
       if (e.key === 'Enter') verifyCode();
