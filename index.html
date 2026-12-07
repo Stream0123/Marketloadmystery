@@ -260,4 +260,574 @@
 
     .load-card h3 {
       font-size: 15px;
-      color: #0
+      color: #00e676;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .load-card img {
+      width: 100%;
+      border-radius: 8px;
+      display: block;
+    }
+
+    .popup-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.9);
+      backdrop-filter: blur(6px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      padding: 20px;
+    }
+
+    .popup-box {
+      background: #121212;
+      border: 2px solid #00e676;
+      border-radius: 16px;
+      padding: 30px 22px;
+      max-width: 380px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 0 35px rgba(0, 230, 118, 0.3);
+      animation: popIn 0.3s ease-out;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.85); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .popup-logo {
+      width: 85px;
+      height: 85px;
+      border-radius: 50%;
+      border: 2px solid #00e676;
+      object-fit: cover;
+      margin: 0 auto 15px;
+      display: block;
+    }
+
+    .popup-box h2 {
+      font-size: 20px;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .popup-box p {
+      font-size: 14px;
+      color: #cccccc;
+      margin-bottom: 22px;
+      line-height: 1.5;
+    }
+
+    .join-btn {
+      display: inline-block;
+      width: 100%;
+      padding: 14px 20px;
+      background: linear-gradient(45deg, #0088cc, #00b0ff);
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: bold;
+      text-decoration: none;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(0, 136, 204, 0.4);
+      transition: transform 0.2s;
+    }
+
+    .join-btn:active {
+      transform: scale(0.97);
+    }
+
+    @keyframes redBlink {
+      0%, 100% {
+        color: #ff3b3b;
+        text-shadow: 0 0 10px rgba(255, 59, 59, 0.9), 0 0 20px rgba(255, 59, 59, 0.6);
+        transform: scale(1.03);
+      }
+      50% {
+        color: #7a1414;
+        text-shadow: none;
+        transform: scale(0.98);
+      }
+    }
+
+    @keyframes dotPulse {
+      0%, 100% {
+        opacity: 1;
+        box-shadow: 0 0 8px #ff3b3b, 0 0 14px #ff3b3b;
+        transform: scale(1.15);
+      }
+      50% {
+        opacity: 0.25;
+        box-shadow: none;
+        transform: scale(0.85);
+      }
+    }
+
+    @keyframes ytPulse {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 8px rgba(255, 0, 0, 0.45);
+      }
+      50% {
+        transform: scale(1.03);
+        box-shadow: 0 0 22px rgba(255, 0, 0, 0.95);
+      }
+    }
+
+    @keyframes blueCloseWiggle {
+      0%, 100% {
+        transform: scale(1) rotate(0deg);
+        box-shadow: 0 0 14px rgba(0, 176, 255, 0.65);
+      }
+      25% {
+        transform: scale(1.06) rotate(-1.5deg);
+        box-shadow: 0 0 26px rgba(0, 176, 255, 1);
+      }
+      50% {
+        transform: scale(1.08) rotate(1.5deg);
+        box-shadow: 0 0 28px rgba(0, 176, 255, 1);
+      }
+      75% {
+        transform: scale(1.06) rotate(-1deg);
+        box-shadow: 0 0 22px rgba(0, 176, 255, 0.9);
+      }
+    }
+
+    .blink-red {
+      display: inline-block;
+      animation: redBlink 1s infinite ease-in-out;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      background-color: #ff3b3b;
+      border-radius: 50%;
+      display: inline-block;
+      animation: dotPulse 1s infinite ease-in-out;
+    }
+
+    .yt-blink-btn {
+      animation: ytPulse 1.4s infinite ease-in-out;
+    }
+
+    .blue-close-btn {
+      animation: blueCloseWiggle 1.2s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. POPUP BOX (WITH TELEGRAM CODE UNLOCK) -->
+  <div class="popup-overlay" id="telegramPopup">
+    <div class="popup-box">
+      <img src="https://iili.io/oxn76JV.png" alt="Market Load Mystery Logo" class="popup-logo">
+      <h2>Join Telegram Channel<br><span style="color:#00e676;">Market Load Mystery™</span></h2>
+      <p style="margin-bottom: 14px;">Load Unlock karne ka <b>Secret Code</b> hamare Telegram Channel par Pinned hai.</p>
+
+      <a href="https://t.me/+JtPOdpTbn3NlN2M1" target="_blank" class="join-btn" style="margin-bottom: 14px;">
+        1. JOIN TELEGRAM FOR CODE
+      </a>
+
+      <input type="tel" inputmode="numeric" id="secretCodeInput" placeholder="Enter Channel Code (e.g. 6677)" style="width:100%; padding:12px; border-radius:8px; border:1px solid #00e676; background:#000; color:#fff; text-align:center; font-size:16px; margin-bottom:10px;">
+
+      <button type="button" id="unlockBtn" onclick="verifyCode()" class="join-btn" style="background: linear-gradient(45deg, #00c853, #00e676); color:#000;">
+        2. UNLOCK TEAM LOAD 🔓
+      </button>
+
+      <div id="codeError" style="color:#ff5252; font-size:12px; margin-top:8px; display:none;">
+        ❌ Galat Code! Pehle Telegram Channel join karke sahi code dekhein.
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. MAIN PAGE HEADER -->
+  <div class="header">
+    <img src="https://iili.io/oxn76JV.png" alt="Logo" class="logo-circle" onerror="this.src='https://cdn-icons-png.flaticon.com/512/2111/2111646.png'">
+    <h1>Market Load Mystery™</h1>
+    <p>Official Exchange Load & Market Volume Analysis</p>
+    <div>
+      <span style="display:inline-flex; align-items:center; gap:7px; background:rgba(255,59,59,0.12); border:1px solid #ff3b3b; color:#ff5252; padding:4px 13px; border-radius:20px; font-size:11px; font-weight:bold; letter-spacing:0.5px; margin-top:8px;">
+        <span class="live-dot"></span>
+        <span class="blink-red">LIVE BETFAIR MARKET LOAD</span>
+      </span>
+    </div>
+
+    <a href="https://t.me/+JtPOdpTbn3NlN2M1" target="_blank" class="header-tg-btn">
+      📲 For Free Load Join Telegram Channel
+    </a>
+
+    <a href="https://youtube.com/@marketloadmystery?si=Xrr7Yv44AWtwPg-f" target="_blank" class="yt-blink-btn" style="display:flex; align-items:center; justify-content:center; gap:8px; width:fit-content; max-width:92%; margin:10px auto 18px; padding:10px 20px; background:linear-gradient(90deg, #ff0000, #cc0000); color:#ffffff; font-family:inherit; font-weight:700; font-size:13.5px; white-space:nowrap; text-decoration:none; border-radius:50px;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;">
+        <rect width="24" height="17" y="3.5" rx="4" fill="#FFFFFF"/>
+        <path d="M10 8.5L15.5 12L10 15.5V8.5Z" fill="#FF0000"/>
+      </svg>
+      <span>For Load Trick Watch YouTube Video</span>
+    </a>
+
+    <!-- 2ND INNING SPECIAL BADGE & REFRESH BUTTON -->
+    <div style="width:94%; max-width:440px; margin:12px auto 10px; text-align:center;">
+      <div style="padding:12px 10px; background:rgba(245,166,35,0.18); border:2px dashed #f5a623; border-radius:10px; color:#ffd54f; font-size:15.5px; font-weight:900; letter-spacing:0.3px; line-height:1.45; text-shadow:0 1px 2px rgba(0,0,0,0.8);">
+        ⚡ 2ND INNING REAL LOAD ⚡<br>
+        <span style="color:#ffffff; font-size:14.5px; font-weight:800;">INNINGS BREAK MEIN UPDATE HOGA</span>
+      </div>
+
+      <button type="button" onclick="refreshFreshLoad()" style="margin-top:12px; padding:11px 22px; background:#181818; color:#00e676; border:2px solid #00e676; border-radius:50px; font-size:15px; font-weight:900; letter-spacing:0.3px; cursor:pointer; box-shadow:0 0 14px rgba(0,230,118,0.35);">
+        🔄 Refresh for 2nd Inning Load
+      </button>
+    </div>
+  </div>
+
+  <!-- 3. BLURRED LOAD PHOTOS SECTION -->
+  <div class="load-container blurred" id="loadContent">
+
+    <!-- COMPACT CENTERED BLUE DROPDOWN MENU -->
+    <div class="dropdown-wrapper">
+      <button type="button" class="dropdown-trigger" onclick="toggleMatchMenu()">
+        <div>
+          <span class="dropdown-trigger-label">📂 SELECT MATCH (TAP TO SWITCH)</span>
+          <span class="dropdown-trigger-match" id="selectedMatchText">🏏 GULF GIANTS VS MI EMIRATES</span>
+        </div>
+        <span class="dropdown-arrow" id="dropdownArrow">▼</span>
+      </button>
+
+      <div class="dropdown-list" id="matchDropdownList">
+        <button type="button" class="dropdown-item selected" id="opt1" onclick="loadMatch(1)">
+          <span id="menuLabel1">🏏 GULF GIANTS VS MI EMIRATES</span>
+          <span class="badge-live" id="menuBadge1">LIVE</span>
+        </button>
+
+        <button type="button" class="dropdown-item" id="opt2" onclick="loadMatch(2)">
+          <span id="menuLabel2">🏏 NEXT MATCH LOAD</span>
+          <span class="badge-next" id="menuBadge2">NEXT</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- LIVE MATCH TITLE BANNER -->
+    <div style="width:100%; margin:0 auto 12px; padding:10px 12px; background:linear-gradient(90deg, rgba(245,166,35,0.16), rgba(0,230,118,0.14), rgba(245,166,35,0.16)); border:1.5px solid #f5a623; border-radius:10px; text-align:center; box-shadow:0 0 14px rgba(245,166,35,0.22);">
+      <div id="bannerTag" style="font-size:10.5px; color:#00e676; font-weight:800; letter-spacing:1px; text-transform:uppercase; margin-bottom:3px;">
+        🔥 TODAY'S LIVE MATCH LOAD 🔥
+      </div>
+      <div id="bannerTeams" style="font-size:14.5px; color:#ffffff; font-weight:900; letter-spacing:0.4px; text-transform:uppercase;">
+        🏏 GULF GIANTS <span style="color:#f5a623;">VS</span> MI EMIRATES
+      </div>
+    </div>
+
+    <!-- WATCH LIVE MATCH LINK BOX -->
+    <a id="watchLiveBox" href="https://finallylivestream.pages.dev/ILT" target="_blank" class="watch-live-box">
+      <span class="live-dot"></span>
+      <span>📺 WATCH LIVE MATCH STREAM</span>
+      <span style="font-size:12px; color:#ff8a80;">➔</span>
+    </a>
+
+    <!-- BOX A: ACTIVE MATCH CHARTS & REPORT (JAB STATUS = "live" HO) -->
+    <div id="liveMatchBox">
+      <div class="photos-row">
+        <div class="load-card">
+          <h3>📊 Chart 1</h3>
+          <img id="chartImg1" src="load1.jpg" alt="Team Load Photo 1" onclick="zoomChart(this.src)" style="cursor: zoom-in;">
+          <div style="font-size: 10px; color: #888; text-align: center; margin-top: 4px;">🔍 Tap to Zoom</div>
+        </div>
+
+        <div class="vs-text">VS</div>
+
+        <div class="load-card">
+          <h3>📈 Chart 2</h3>
+          <img id="chartImg2" src="load2.jpg" alt="Team Load Photo 2" onclick="zoomChart(this.src)" style="cursor: zoom-in;">
+          <div style="font-size: 10px; color: #888; text-align: center; margin-top: 4px;">🔍 Tap to Zoom</div>
+        </div>
+      </div>
+
+      <div style="width:100%; box-sizing:border-box; margin:12px auto; padding:8px 10px; background:linear-gradient(90deg, rgba(0,230,118,0.16), rgba(0,200,83,0.06)); border:1px solid #00e676; border-radius:8px; text-align:center; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+        <span style="color:#ffffff; font-weight:700; font-size:12px;">
+          ✅ Last Match: <span id="lastMatchText" style="color:#00e676; font-weight:800;">DC vs VIPERS — 100% PASS</span> 🎯
+        </span>
+      </div>
+
+      <div class="load-card" style="border: 1.5px solid #f5a623; text-align: center; padding: 14px 12px; background: #111111;">
+        <h3 style="font-size: 14px; font-weight: 900; color: #f5a623; border-bottom: 1px solid #2a2a2a; padding-bottom: 8px; margin-bottom: 8px; letter-spacing: 0.5px;">
+          ‼️ 2ND INNING MARKET LOAD REPORT ‼️
+        </h3>
+
+        <p style="font-size: 12px; color: #bbbbbb; margin-bottom: 10px;">
+          According To Live Exchange Load 📈
+        </p>
+
+        <div style="background: #181818; padding: 10px; border-radius: 8px; border: 1px solid #262626;">
+          <p style="color: #00e676; font-weight: 800; font-size: 14px; margin-bottom: 6px;">
+            Pookie Plus On : <span id="bookieTeamText" style="color:#ffffff;">GULF GIANTS</span> ✅
+          </p>
+          <p style="color: #ff5252; font-weight: 800; font-size: 14px; margin-bottom: 10px;">
+            Funter Plus On : <span id="punterTeamText" style="color:#ffffff;">MI EMIRATES</span> ❌
+          </p>
+          <div id="finalCallText" style="background: rgba(0, 230, 118, 0.14); border: 1px solid #00e676; border-radius: 6px; padding: 6px 10px; color: #00e676; font-weight: 900; font-size: 14px;">
+            🏆 FINAL CALL : GO WITH BOOKIE (GULF GIANTS)
+          </div>
+        </div>
+
+        <p style="font-size: 12.5px; color: #ffffff; font-weight: 700; margin-top: 10px; margin-bottom: 4px;">
+          👉 Take Entry At Low Odd &amp; Trade Safely
+        </p>
+        <p style="font-size: 12.5px; color: #ffd54f; font-weight: 800; margin-bottom: 10px;">
+          Mostly Book Set Under 30 Paise 💰
+        </p>
+
+        <div style="font-size: 14px; font-weight: 800; color: #29b6f6;">
+          @MarketLoadMystery 😎⚡
+        </div>
+        <div style="font-size: 13.5px; color: #cccccc; font-weight: 700; margin-top: 4px; letter-spacing: 0.3px;">
+          🌐 marketloadmystery.pages.dev/Load
+        </div>
+
+        <button type="button" onclick="shareLoadPage()" style="display:flex; align-items:center; justify-content:center; gap:8px; width:100%; margin-top:12px; padding:13px 16px; background:linear-gradient(90deg, #00c853, #00e676); color:#000000; border:none; border-radius:10px; font-size:15px; font-weight:900; cursor:pointer; box-shadow:0 0 15px rgba(0,230,118,0.45);">
+          📲 Share 2nd Inning Load with Friends
+        </button>
+      </div>
+    </div>
+
+    <!-- BOX B: UPCOMING COMING SOON CARD (JAB STATUS = "upcoming" HO) -->
+    <div id="upcomingMatchBox" style="display:none;">
+      <div class="load-card" style="border: 1.5px dashed #29b6f6; text-align: center; padding: 26px 16px; background: #111111;">
+        <div style="font-size: 32px; margin-bottom: 10px;">⏳📊</div>
+        <h3 style="font-size: 16px; font-weight: 900; color: #29b6f6; margin-bottom: 8px;">
+          NEXT MATCH LOAD COMING SOON
+        </h3>
+        <p style="font-size: 13px; color: #cccccc; line-height: 1.55; margin-bottom: 14px;">
+          Is match ke dono team charts aur 2nd Inning Bookie Load report <b>Toss / Innings Break</b> mein yahan live update honge.
+        </p>
+        <div style="background: rgba(245, 166, 35, 0.14); border: 1px solid #f5a623; border-radius: 8px; padding: 8px 10px; color: #ffd54f; font-size: 12.5px; font-weight: 800;">
+          🔔 Tab tak upar menu se Match 1 ka Live Load dekhein
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FULL SCREEN ZOOM OVERLAY -->
+  <div id="zoomModal" onclick="closeZoom()" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.95); z-index:99999; justify-content:center; align-items:center; flex-direction:column; padding:15px;">
+    <img id="zoomedImg" src="" style="max-width:100%; max-height:80vh; border-radius:10px; border:1.5px solid #00e676; box-shadow:0 0 25px rgba(0,230,118,0.4);">
+    <button type="button" onclick="closeZoom()" class="blue-close-btn" style="margin-top:16px; color:#ffffff; background:linear-gradient(45deg, #0072ff, #00b0ff); padding:11px 28px; border-radius:30px; font-size:14.5px; font-weight:900; border:2px solid #80d8ff; cursor:pointer; letter-spacing:0.4px;">
+      ✕ Tap anywhere to close
+    </button>
+  </div>
+
+  <script>
+    // =========================================================
+    // YAHAN SE DONO MATCH EASY CONTROL KAREIN (SIRF YAHI EDIT KAREIN)
+    // =========================================================
+    const CHANNEL_CODE = "6677";
+    const ONE_DAY_MS = 24 * 60 * 60 * 1000;
+
+    const MATCHES = {
+      1: {
+        status: "live",
+        team1: "GULF GIANTS",
+        team2: "MI EMIRATES",
+        liveStreamLink: "https://finallylivestream.pages.dev/ILT",
+        img1: "load1.jpg",
+        img2: "load2.jpg",
+        bookieTeam: "GULF GIANTS",
+        punterTeam: "MI EMIRATES",
+        finalCall: "🏆 FINAL CALL : GO WITH BOOKIE (GULF GIANTS)",
+        lastMatch: "DC vs VIPERS — 100% PASS"
+      },
+      2: {
+        status: "upcoming",
+        team1: "TEAM A",
+        team2: "TEAM B",
+        liveStreamLink: "",
+        img1: "load3.jpg",
+        img2: "load4.jpg",
+        bookieTeam: "TEAM A",
+        punterTeam: "TEAM B",
+        finalCall: "🏆 FINAL CALL : GO WITH BOOKIE (TEAM A)",
+        lastMatch: "GULF GIANTS vs MI EMIRATES — PASS"
+      }
+    };
+    // =========================================================
+
+    let activeMatchNum = 1;
+
+    function freshImageUrl(fileName) {
+      const cleanName = String(fileName || '').split('?')[0];
+      return cleanName + "?v=" + Date.now() + "_" + Math.floor(Math.random() * 10000);
+    }
+
+    function unlockPage() {
+      const popup = document.getElementById('telegramPopup');
+      const content = document.getElementById('loadContent');
+      if (popup) popup.style.display = 'none';
+      if (content) content.classList.remove('blurred');
+    }
+
+    function lockPage() {
+      const popup = document.getElementById('telegramPopup');
+      const content = document.getElementById('loadContent');
+      if (popup) popup.style.display = 'flex';
+      if (content) content.classList.add('blurred');
+    }
+
+    function verifyCode() {
+      const inputEl = document.getElementById('secretCodeInput');
+      const errorEl = document.getElementById('codeError');
+      const entered = inputEl ? inputEl.value.trim() : '';
+
+      if (entered === CHANNEL_CODE) {
+        if (errorEl) errorEl.style.display = 'none';
+        unlockPage();
+        try {
+          localStorage.setItem('mlm_session', JSON.stringify({
+            code: CHANNEL_CODE,
+            unlockedAt: Date.now()
+          }));
+        } catch (e) {}
+        try {
+          loadMatch(activeMatchNum);
+        } catch (e) {}
+      } else {
+        if (errorEl) errorEl.style.display = 'block';
+      }
+    }
+
+    function checkSession() {
+      try {
+        localStorage.removeItem('mlm_unlocked_code');
+        const raw = localStorage.getItem('mlm_session');
+        if (raw) {
+          const savedData = JSON.parse(raw);
+          if (savedData && savedData.code === CHANNEL_CODE && (Date.now() - savedData.unlockedAt) < ONE_DAY_MS) {
+            unlockPage();
+            return;
+          } else {
+            localStorage.removeItem('mlm_session');
+          }
+        }
+      } catch (e) {}
+      lockPage();
+    }
+
+    function toggleMatchMenu() {
+      const list = document.getElementById('matchDropdownList');
+      const arrow = document.getElementById('dropdownArrow');
+      if (list) list.classList.toggle('show');
+      if (arrow) arrow.classList.toggle('open');
+    }
+
+    function loadMatch(num) {
+      activeMatchNum = num;
+      const m = MATCHES[num];
+      if (!m) return;
+
+      const list = document.getElementById('matchDropdownList');
+      const arrow = document.getElementById('dropdownArrow');
+      if (list) list.classList.remove('show');
+      if (arrow) arrow.classList.remove('open');
+
+      const opt1 = document.getElementById('opt1');
+      const opt2 = document.getElementById('opt2');
+      if (opt1) opt1.classList.toggle('selected', num === 1);
+      if (opt2) opt2.classList.toggle('selected', num === 2);
+
+      const watchBox = document.getElementById('watchLiveBox');
+      if (watchBox) {
+        if (m.status === "live" && m.liveStreamLink && m.liveStreamLink.trim() !== "") {
+          watchBox.href = m.liveStreamLink.trim();
+          watchBox.style.display = 'flex';
+        } else {
+          watchBox.style.display = 'none';
+        }
+      }
+
+      if (m.status === "live") {
+        const title = "🏏 " + m.team1 + " VS " + m.team2;
+        document.getElementById('selectedMatchText').textContent = title;
+        document.getElementById('bannerTag').textContent = "🔥 TODAY'S LIVE MATCH LOAD 🔥";
+        document.getElementById('bannerTeams').innerHTML = "🏏 " + m.team1 + ' <span style="color:#f5a623;">VS</span> ' + m.team2;
+
+        document.getElementById('chartImg1').src = freshImageUrl(m.img1);
+        document.getElementById('chartImg2').src = freshImageUrl(m.img2);
+        document.getElementById('bookieTeamText').textContent = m.bookieTeam;
+        document.getElementById('punterTeamText').textContent = m.punterTeam;
+        document.getElementById('finalCallText').textContent = m.finalCall;
+        document.getElementById('lastMatchText').textContent = m.lastMatch;
+
+        document.getElementById('liveMatchBox').style.display = 'block';
+        document.getElementById('upcomingMatchBox').style.display = 'none';
+      } else {
+        document.getElementById('selectedMatchText').textContent = "🏏 NEXT MATCH LOAD (UPCOMING)";
+        document.getElementById('bannerTag').textContent = "⏳ UPCOMING MATCH LOAD ⏳";
+        document.getElementById('bannerTeams').innerHTML = '🏏 NEXT MATCH <span style="color:#29b6f6;">LOAD</span> SOON';
+
+        document.getElementById('liveMatchBox').style.display = 'none';
+        document.getElementById('upcomingMatchBox').style.display = 'block';
+      }
+    }
+
+    function refreshFreshLoad() {
+      window.location.href = window.location.pathname + '?fresh=' + Date.now();
+    }
+
+    function zoomChart(imgSrc) {
+      document.getElementById('zoomedImg').src = freshImageUrl(imgSrc);
+      document.getElementById('zoomModal').style.display = 'flex';
+    }
+
+    function closeZoom() {
+      document.getElementById('zoomModal').style.display = 'none';
+    }
+
+    function shareLoadPage() {
+      const shareText = "🔥 Aaj ke match ka 2nd Inning Real Betfair Market Load & Bookie Report dekho! 👇\nhttps://marketloadmystery.pages.dev/Load";
+      if (navigator.share) {
+        navigator.share({
+          title: 'Market Load Mystery™',
+          text: shareText
+        }).catch(function() {});
+      } else {
+        window.open("https://wa.me/?text=" + encodeURIComponent(shareText), "_blank");
+      }
+    }
+
+    // Initialize
+    document.getElementById('menuLabel1').textContent = "🏏 " + MATCHES[1].team1 + " VS " + MATCHES[1].team2;
+    document.getElementById('menuLabel2').textContent = MATCHES[2].status === "live"
+      ? ("🏏 " + MATCHES[2].team1 + " VS " + MATCHES[2].team2)
+      : "🏏 NEXT MATCH LOAD (UPCOMING)";
+    document.getElementById('menuBadge2').textContent = MATCHES[2].status === "live" ? "LIVE" : "NEXT";
+
+    document.getElementById('secretCodeInput').addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') verifyCode();
+    });
+
+    loadMatch(1);
+    checkSession();
+    setInterval(checkSession, 60000);
+
+    document.addEventListener('contextmenu', function(e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener('keydown', function(e) {
+      if (
+        e.key === 'F12' ||
+        (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'J' || e.key === 'C')) ||
+        (e.ctrlKey && (e.key === 'u' || e.key === 'U' || e.key === 's' || e.key === 'S'))
+      ) {
+        e.preventDefault();
+        return false;
+      }
+    });
+  </script>
+
+</body>
+</html>
