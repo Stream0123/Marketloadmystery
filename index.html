@@ -193,30 +193,79 @@
       border: 1px solid #f5a623;
     }
 
-    /* WATCH LIVE MATCH BOX */
+    /* WATCH LIVE MATCH BOX + 3 OPTIONS DROPDOWN */
+    .watch-live-wrapper {
+      width: 100%;
+      margin: 0 auto 14px;
+    }
+
     .watch-live-box {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 9px;
       width: 100%;
-      margin: 0 auto 14px;
       padding: 12px 14px;
       background: linear-gradient(90deg, rgba(255, 23, 68, 0.24), rgba(213, 0, 0, 0.36), rgba(255, 23, 68, 0.24));
       border: 1.5px solid #ff1744;
       border-radius: 10px;
       color: #ffffff;
-      text-decoration: none;
       font-size: 14px;
       font-weight: 900;
       letter-spacing: 0.5px;
       text-transform: uppercase;
       box-shadow: 0 0 16px rgba(255, 23, 68, 0.38);
+      cursor: pointer;
       transition: transform 0.15s ease;
     }
 
     .watch-live-box:active {
       transform: scale(0.98);
+    }
+
+    .live-links-drawer {
+      display: none;
+      margin-top: 8px;
+      background: #14080b;
+      border: 1.5px solid #ff1744;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(255, 23, 68, 0.25);
+    }
+
+    .live-links-drawer.show {
+      display: block;
+    }
+
+    .live-stream-link-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 14px;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 800;
+      border-bottom: 1px solid rgba(255, 23, 68, 0.28);
+      text-transform: uppercase;
+    }
+
+    .live-stream-link-item:last-child {
+      border-bottom: none;
+    }
+
+    .live-stream-link-item:hover, .live-stream-link-item:active {
+      background: rgba(255, 23, 68, 0.22);
+    }
+
+    .watch-pill {
+      font-size: 10px;
+      padding: 3px 9px;
+      border-radius: 20px;
+      background: #ff1744;
+      color: #ffffff;
+      font-weight: 900;
+      flex-shrink: 0;
     }
 
     .photos-row {
@@ -490,11 +539,11 @@
   <!-- 3. BLURRED LOAD PHOTOS SECTION -->
   <div class="load-container blurred" id="loadContent">
 
-    <!-- COMPACT CENTERED BLUE DROPDOWN MENU (3 MATCHES) -->
+    <!-- COMPACT CENTERED BLUE DROPDOWN MENU (3 MATCHES LOAD) -->
     <div class="dropdown-wrapper">
       <button type="button" class="dropdown-trigger" onclick="toggleMatchMenu()">
         <div>
-          <span class="dropdown-trigger-label">📂 SELECT MATCH (TAP TO SWITCH)</span>
+          <span class="dropdown-trigger-label">📂 SELECT MATCH LOAD (TAP TO SWITCH)</span>
           <span class="dropdown-trigger-match" id="selectedMatchText">🏏 GULF GIANTS VS MI EMIRATES</span>
         </div>
         <span class="dropdown-arrow" id="dropdownArrow">▼</span>
@@ -528,12 +577,31 @@
       </div>
     </div>
 
-    <!-- WATCH LIVE MATCH LINK BOX -->
-    <a id="watchLiveBox" href="https://marketloadmystery.pages.dev/ILT" target="_blank" class="watch-live-box">
-      <span class="live-dot"></span>
-      <span>📺 WATCH LIVE MATCH STREAM</span>
-      <span style="font-size:12px; color:#ff8a80;">➔</span>
-    </a>
+    <!-- WATCH LIVE MATCH BOX (TAP KARTE HI 3 LIVE MATCH LINKS KHULENGE) -->
+    <div class="watch-live-wrapper" id="watchLiveWrapper">
+      <button type="button" class="watch-live-box" onclick="toggleLiveStreamDrawer()">
+        <span class="live-dot"></span>
+        <span>📺 WATCH LIVE MATCH STREAM</span>
+        <span id="streamArrow" style="font-size:12px; color:#ff8a80; transition:transform 0.25s ease;">▼</span>
+      </button>
+
+      <div class="live-links-drawer" id="liveLinksDrawer">
+        <a id="streamItem1" href="#" target="_blank" class="live-stream-link-item">
+          <span id="streamTitle1">🏏 MATCH 1 LIVE STREAM</span>
+          <span class="watch-pill">▶ WATCH</span>
+        </a>
+
+        <a id="streamItem2" href="#" target="_blank" class="live-stream-link-item">
+          <span id="streamTitle2">🏏 MATCH 2 LIVE STREAM</span>
+          <span class="watch-pill">▶ WATCH</span>
+        </a>
+
+        <a id="streamItem3" href="#" target="_blank" class="live-stream-link-item">
+          <span id="streamTitle3">🏏 MATCH 3 LIVE STREAM</span>
+          <span class="watch-pill">▶ WATCH</span>
+        </a>
+      </div>
+    </div>
 
     <!-- BOX A: ACTIVE MATCH CHARTS & REPORT (JAB STATUS = "live" HO) -->
     <div id="liveMatchBox">
@@ -628,7 +696,26 @@
 
   <script>
     // =========================================================
-    // YAHAN SE TEENO (3) MATCHES EASY CONTROL KAREIN (SIRF YAHI EDIT KAREIN)
+    // 1. YAHAN SE 3 LIVE MATCH STREAM LINKS SET KAREIN
+    // (WATCH LIVE MATCH BOX PAR TAP KARTE HI YEHI 3 OPTIONS KHULENGE)
+    // =========================================================
+    const LIVE_STREAMS = {
+      1: {
+        name: "🏏 GULF GIANTS VS MI EMIRATES",
+        link: "https://marketloadmystery.pages.dev/ILT"
+      },
+      2: {
+        name: "🏏 LIVE MATCH 2 STREAM",
+        link: "" // Yahan 2nd live match ka link dalein (khali "" chhodne par hide rahega)
+      },
+      3: {
+        name: "🏏 LIVE MATCH 3 STREAM",
+        link: "" // Yahan 3rd live match ka link dalein (khali "" chhodne par hide rahega)
+      }
+    };
+
+    // =========================================================
+    // 2. YAHAN SE TEENO MATCHES KA LOAD & REPORT CONTROL KAREIN
     // =========================================================
     const CHANNEL_CODE = "6677";
     const ONE_DAY_MS = 24 * 60 * 60 * 1000;
@@ -638,7 +725,6 @@
         status: "live", // "live" ya "upcoming"
         team1: "GULF GIANTS",
         team2: "MI EMIRATES",
-        liveStreamLink: "https://marketloadmystery.pages.dev/ILT",
         img1: "load1.jpg",
         img2: "load2.jpg",
         bookieTeam: "GULF GIANTS",
@@ -647,10 +733,9 @@
         lastMatch: "DC vs VIPERS — 100% PASS"
       },
       2: {
-        status: "upcoming", // 2nd match live karna ho to ise "live" karein aur link + team dalein
+        status: "upcoming",
         team1: "TEAM A",
         team2: "TEAM B",
-        liveStreamLink: "", // Example: "https://marketloadmystery.pages.dev/HIN"
         img1: "load3.jpg",
         img2: "load4.jpg",
         bookieTeam: "TEAM A",
@@ -659,10 +744,9 @@
         lastMatch: "GULF GIANTS vs MI EMIRATES — PASS"
       },
       3: {
-        status: "upcoming", // 3rd match live karna ho to ise "live" karein aur link + team dalein
+        status: "upcoming",
         team1: "TEAM C",
         team2: "TEAM D",
-        liveStreamLink: "", // Example: "https://marketloadmystery.pages.dev/BBL"
         img1: "load5.jpg",
         img2: "load6.jpg",
         bookieTeam: "TEAM C",
@@ -733,6 +817,39 @@
       lockPage();
     }
 
+    function setupLiveStreamsDrawer() {
+      let activeCount = 0;
+      [1, 2, 3].forEach(function(num) {
+        const s = LIVE_STREAMS[num];
+        const itemEl = document.getElementById('streamItem' + num);
+        const titleEl = document.getElementById('streamTitle' + num);
+        if (!itemEl || !titleEl) return;
+
+        if (s && s.link && s.link.trim() !== "") {
+          titleEl.textContent = s.name;
+          itemEl.href = s.link.trim();
+          itemEl.style.display = 'flex';
+          activeCount++;
+        } else {
+          itemEl.style.display = 'none';
+        }
+      });
+
+      const wrapper = document.getElementById('watchLiveWrapper');
+      if (wrapper) {
+        wrapper.style.display = activeCount > 0 ? 'block' : 'none';
+      }
+    }
+
+    function toggleLiveStreamDrawer() {
+      const drawer = document.getElementById('liveLinksDrawer');
+      const arrow = document.getElementById('streamArrow');
+      if (drawer) drawer.classList.toggle('show');
+      if (arrow) {
+        arrow.style.transform = drawer.classList.contains('show') ? 'rotate(180deg)' : 'rotate(0deg)';
+      }
+    }
+
     function toggleMatchMenu() {
       const list = document.getElementById('matchDropdownList');
       const arrow = document.getElementById('dropdownArrow');
@@ -773,16 +890,6 @@
         const opt = document.getElementById('opt' + i);
         if (opt) opt.classList.toggle('selected', i === num);
       });
-
-      const watchBox = document.getElementById('watchLiveBox');
-      if (watchBox) {
-        if (m.status === "live" && m.liveStreamLink && m.liveStreamLink.trim() !== "") {
-          watchBox.href = m.liveStreamLink.trim();
-          watchBox.style.display = 'flex';
-        } else {
-          watchBox.style.display = 'none';
-        }
-      }
 
       if (m.status === "live") {
         const title = "🏏 " + m.team1 + " VS " + m.team2;
@@ -835,6 +942,7 @@
     }
 
     // Initialize
+    setupLiveStreamsDrawer();
     setupDropdownMenus();
 
     document.getElementById('secretCodeInput').addEventListener('keydown', function(e) {
